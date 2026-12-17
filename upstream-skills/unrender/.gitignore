@@ -1,0 +1,38 @@
+.env
+.DS_Store
+output/
+__pycache__/
+examples/**/*.jpg
+examples/**/*.JPG
+examples/**/*.jpeg
+examples/**/*.png
+examples/**/*.PNG
+examples/*.jpg
+examples/*.JPG
+examples/*.png
+examples/*.PNG
+env
+# Not in the first release (kept locally)
+results/penguin_cake/
+# Original photographs and local reference notes.
+/examples/
+# Local reference datasets may also be linked from examples.
+examples/counter
+# Local renders produced by the example READMEs.
+/build/
+/--help/
+.claude/
+.venv/
+# Renders are rebuilt from the commands in each example README.
+results/*/renders/
+# Videos are rebuilt from the commands in the example READMEs.
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[mM]4[vV]
+# Regression checks against local reference renders stay local.
+/tests/
+scripts/check_example.py
+results/tunnel/scene/checks/rebuild.py

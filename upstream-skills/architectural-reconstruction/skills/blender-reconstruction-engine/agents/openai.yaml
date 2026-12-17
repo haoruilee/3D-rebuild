@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Reconstruction Engine"
+  short_description: "Engineer procedural architecture generation plans"
+  default_prompt: "Use $blender-reconstruction-engine to convert this approved reconstruction plan into procedural component-generator instructions with editable parameters and validation metadata."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architectural Reasoning"
+  short_description: "Reason from images before reconstruction"
+  default_prompt: "Use $architectural-reasoning to observe this building, classify the evidence, decompose its structure, and produce a reconstruction plan."

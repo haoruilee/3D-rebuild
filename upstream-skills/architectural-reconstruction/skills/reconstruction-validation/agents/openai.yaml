@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reconstruction Validation"
+  short_description: "Compare references and review geometry"
+  default_prompt: "Use $reconstruction-validation to compare architectural renders with references and review geometry quality."

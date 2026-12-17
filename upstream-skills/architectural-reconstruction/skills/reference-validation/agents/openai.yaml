@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference Validation"
+  short_description: "Independently score reconstruction fidelity"
+  default_prompt: "Use $reference-validation to independently compare these matched renders with the architectural references, classify differences, score fidelity, and identify blocking issues."

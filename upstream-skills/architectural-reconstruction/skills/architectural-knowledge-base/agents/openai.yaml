@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architectural Knowledge Base"
+  short_description: "Reusable architecture knowledge for reconstruction"
+  default_prompt: "Use $architectural-knowledge-base to identify architectural components and styles, then apply evidence-aware geometry, material, and validation rules."

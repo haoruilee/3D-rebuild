@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Modeling"
+  short_description: "Plan controlled procedural Blender models"
+  default_prompt: "Use $blender-modeling to turn an approved architectural decomposition into a parameterized Blender modeling plan."

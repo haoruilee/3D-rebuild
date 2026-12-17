@@ -1,0 +1,29 @@
+{
+  "project_id": "ENGINE-GATE-PROTOTYPE-001",
+  "coordinate_system": "BUILDING_LOCAL_MM: X=width, Y=depth, Z=up",
+  "units": "mm",
+  "expected_building_bounds": {"minimum": [-3300, -1200, 0], "maximum": [3300, 1200, 4400]},
+  "parameters": {
+    "COL-WIDTH": {"value": 280, "unit": "mm", "minimum": 280, "maximum": 280, "estimate_status": "MEASURED", "lock_policy": "LOCKED"},
+    "COL-DEPTH": {"value": 280, "unit": "mm", "minimum": 280, "maximum": 280, "estimate_status": "MEASURED", "lock_policy": "LOCKED"},
+    "COL-HEIGHT": {"value": 3000, "unit": "mm", "minimum": 2900, "maximum": 3100, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "BEAM-SPAN": {"value": 6000, "unit": "mm", "minimum": 5800, "maximum": 6200, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "BEAM-WIDTH": {"value": 350, "unit": "mm", "minimum": 300, "maximum": 400, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "BEAM-DEPTH": {"value": 450, "unit": "mm", "minimum": 400, "maximum": 500, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "FACADE-WIDTH": {"value": 700, "unit": "mm", "minimum": 650, "maximum": 750, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "FACADE-DEPTH": {"value": 450, "unit": "mm", "minimum": 400, "maximum": 500, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "FACADE-HEIGHT": {"value": 2600, "unit": "mm", "minimum": 2500, "maximum": 2700, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "ROOF-SPAN": {"value": 6600, "unit": "mm", "minimum": 6400, "maximum": 6800, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "ROOF-DEPTH": {"value": 2400, "unit": "mm", "minimum": 2200, "maximum": 2600, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "ROOF-RISE": {"value": 900, "unit": "mm", "minimum": 800, "maximum": 1000, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "ROOF-THICKNESS": {"value": 180, "unit": "mm", "minimum": 150, "maximum": 220, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"}
+  },
+  "components": [
+    {"component_id": "COLUMN-LEFT", "module_id": "STR-COL-L", "generator": "column", "name": "left gate column", "material_id": "MAT-PROTOTYPE", "location": [-3000, 0, 1500], "parameter_ids": ["COL-WIDTH", "COL-DEPTH", "COL-HEIGHT"], "representation_type": "GEOMETRY"},
+    {"component_id": "COLUMN-RIGHT", "module_id": "STR-COL-R", "generator": "column", "name": "right gate column", "material_id": "MAT-PROTOTYPE", "location": [3000, 0, 1500], "parameter_ids": ["COL-WIDTH", "COL-DEPTH", "COL-HEIGHT"], "representation_type": "GEOMETRY"},
+    {"component_id": "FACADE-LEFT", "module_id": "FACADE-L", "generator": "facade", "name": "left gate pier", "material_id": "MAT-PROTOTYPE", "location": [-2650, 0, 1300], "parameter_ids": ["FACADE-WIDTH", "FACADE-DEPTH", "FACADE-HEIGHT"], "representation_type": "GEOMETRY"},
+    {"component_id": "FACADE-RIGHT", "module_id": "FACADE-R", "generator": "facade", "name": "right gate pier", "material_id": "MAT-PROTOTYPE", "location": [2650, 0, 1300], "parameter_ids": ["FACADE-WIDTH", "FACADE-DEPTH", "FACADE-HEIGHT"], "representation_type": "GEOMETRY"},
+    {"component_id": "BEAM-MAIN", "module_id": "STR-BEAM-MAIN", "generator": "beam", "name": "gate lintel", "material_id": "MAT-PROTOTYPE", "location": [0, 0, 3000], "parameter_ids": ["BEAM-SPAN", "BEAM-WIDTH", "BEAM-DEPTH"], "representation_type": "GEOMETRY", "dependencies": ["COLUMN-LEFT", "COLUMN-RIGHT"]},
+    {"component_id": "ROOF-MAIN", "module_id": "ROOF-MAIN", "generator": "roof", "name": "gate roof", "material_id": "MAT-PROTOTYPE", "location": [0, 0, 3500], "parameter_ids": ["ROOF-SPAN", "ROOF-DEPTH", "ROOF-RISE", "ROOF-THICKNESS"], "representation_type": "GEOMETRY", "dependencies": ["BEAM-MAIN", "FACADE-LEFT", "FACADE-RIGHT"]}
+  ]
+}

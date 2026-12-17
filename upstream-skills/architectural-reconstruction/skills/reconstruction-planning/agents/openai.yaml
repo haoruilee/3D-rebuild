@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reconstruction Planning"
+  short_description: "Turn reasoning into an executable model plan"
+  default_prompt: "Use $reconstruction-planning to convert this architectural reasoning brief into a module-based, parameterized reconstruction plan for a Blender modeling agent."

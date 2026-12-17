@@ -1,0 +1,4 @@
+interface:
+  display_name: "Printing Preparation"
+  short_description: "Prepare architecture models for 3D printing"
+  default_prompt: "Use $printing-preparation to plan STL preparation and apply FDM or resin printability rules."

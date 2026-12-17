@@ -1,0 +1,26 @@
+{
+  "project_id": "ENGINE-SMOKE-001",
+  "coordinate_system": "BUILDING_LOCAL_MM: X=width, Y=depth, Z=up",
+  "units": "mm",
+  "parameters": {
+    "COL-WIDTH": {"value": 300, "unit": "mm", "minimum": 250, "maximum": 350, "estimate_status": "MEASURED", "lock_policy": "LOCKED"},
+    "COL-DEPTH": {"value": 300, "unit": "mm", "minimum": 250, "maximum": 350, "estimate_status": "MEASURED", "lock_policy": "LOCKED"},
+    "COL-HEIGHT": {"value": 3000, "unit": "mm", "minimum": 2800, "maximum": 3200, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "BEAM-SPAN": {"value": 4000, "unit": "mm", "minimum": 3800, "maximum": 4200, "estimate_status": "MEASURED", "lock_policy": "LOCKED"},
+    "BEAM-WIDTH": {"value": 300, "unit": "mm", "minimum": 250, "maximum": 350, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "BEAM-DEPTH": {"value": 500, "unit": "mm", "minimum": 450, "maximum": 550, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "FACADE-WIDTH": {"value": 4000, "unit": "mm", "minimum": 3800, "maximum": 4200, "estimate_status": "MEASURED", "lock_policy": "LOCKED"},
+    "FACADE-DEPTH": {"value": 250, "unit": "mm", "minimum": 200, "maximum": 300, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "FACADE-HEIGHT": {"value": 2500, "unit": "mm", "minimum": 2300, "maximum": 2700, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "ROOF-SPAN": {"value": 4600, "unit": "mm", "minimum": 4400, "maximum": 4800, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "ROOF-DEPTH": {"value": 2200, "unit": "mm", "minimum": 2000, "maximum": 2400, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "ROOF-RISE": {"value": 700, "unit": "mm", "minimum": 600, "maximum": 800, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"},
+    "ROOF-THICKNESS": {"value": 180, "unit": "mm", "minimum": 150, "maximum": 220, "estimate_status": "ESTIMATED", "lock_policy": "TUNABLE"}
+  },
+  "components": [
+    {"component_id": "COLUMN-001", "module_id": "STR-COL-001", "generator": "column", "name": "smoke column", "material_id": "MAT-NEUTRAL", "location": [-2000, 0, 1500], "parameter_ids": ["COL-WIDTH", "COL-DEPTH", "COL-HEIGHT"], "representation_type": "GEOMETRY"},
+    {"component_id": "FACADE-001", "module_id": "FACADE-001", "generator": "facade", "name": "smoke facade", "material_id": "MAT-NEUTRAL", "location": [0, 0, 1250], "parameter_ids": ["FACADE-WIDTH", "FACADE-DEPTH", "FACADE-HEIGHT"], "representation_type": "GEOMETRY"},
+    {"component_id": "BEAM-001", "module_id": "STR-BEAM-001", "generator": "beam", "name": "smoke beam", "material_id": "MAT-NEUTRAL", "location": [0, 0, 3000], "parameter_ids": ["BEAM-SPAN", "BEAM-WIDTH", "BEAM-DEPTH"], "representation_type": "GEOMETRY", "dependencies": ["COLUMN-001", "FACADE-001"]},
+    {"component_id": "ROOF-001", "module_id": "ROOF-001", "generator": "roof", "name": "smoke roof", "material_id": "MAT-NEUTRAL", "location": [0, 0, 3450], "parameter_ids": ["ROOF-SPAN", "ROOF-DEPTH", "ROOF-RISE", "ROOF-THICKNESS"], "representation_type": "GEOMETRY", "dependencies": ["BEAM-001"]}
+  ]
+}

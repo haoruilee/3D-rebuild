@@ -22,22 +22,20 @@ cd 3D-rebuild
 python3 tools/sync_upstream_skills.py --install-core --target ~/.claude/skills
 ```
 
-### 2. 一键拉取 19+ 个上游精选开源 3D Skills 与启动套件
+### 2. 直接使用已静态集成入库的 104 个上游开源 3D Skills 与启动套件
 
-本仓库在 [`catalog/skills-registry.json`](catalog/skills-registry.json) 中结构化收录了经过许可证与源码核查的上游优秀三维技能包（如斯坦福官方 `campus-simulator` / `campus-toolkit`、`blender-campus-3d`、`blender-architectural-restoration`、`unrender`、`blueprint`、`img2threejs`、`threejs-game-skills`、`gs-to-pbr-decompose` 等），支持按 ID 直接拉取至本地 `vendor/` 目录（已被 `.gitignore` 隔离，不污染业务代码）：
+本仓库已直接将 **12 套采用宽松开源许可（MIT / Apache-2.0）的上游三维技能包（共 104 个 `SKILL.md`，连同总计 111 个技能）**、**斯坦福官方校园漫游启动套件**以及 **79 条 GPT-6.3 Astra 原始 3D 提示词（CC0）** 静态拉取入库，无需二次联网即可在仓库内直接查阅或软链挂载：
+
+- **上游开源技能合集（104 个子技能）**：[`upstream-skills/`](upstream-skills/README.md)（含斯坦福官方 `campus-simulator` / `campus-landmarks`、`blender-campus-3d`、`architectural-reconstruction` 10 技能、`unrender`、`blueprint`、`img2threejs`、`threejs-game-skills` 10 技能、`blender-53-skills` 28 技能、`real2sim-3dgs` 5 技能、`threejs-deterministic-pack` 24 技能、`mengto-3d-architecture` 13 技能、`image-blaster-world` 8 技能）
+- **开箱即用三维漫游启动工程**：[`starter-kits/`](starter-kits/README.md)（含官方 [`stanford-campus-toolkit/`](starter-kits/stanford-campus-toolkit/README.md) 与影片无缝切漫游样板）
+- **79 条三维与古建原始 Prompt 档案**：[`prompts/upstream-astra-prompts/`](prompts/upstream-astra-prompts/README.md)（含 [圆明园 1860 复原](prompts/upstream-astra-prompts/old-summer-palace-1860-restoration.md)、[华中科技大学](prompts/upstream-astra-prompts/huazhong-university-campus.md)、[雪后故宫](prompts/upstream-astra-prompts/forbidden-city-after-snow.md)、[雪后长城](prompts/upstream-astra-prompts/great-wall-after-snow-drone.md)、[方壶胜境漫游](prompts/upstream-astra-prompts/fanghu-shengjing-palace-walkthrough.md) 等）
+
+对于未在根目录声明开源许可证的外部技能（如《圆明三园·画中行》的 `blender-architectural-restoration`），仍可通过同步工具一键拉取至本地 `vendor/` 目录：
 
 ```bash
-# 查看全部内置与上游 3D 重建技能清单
+# 查看注册表或按需拉取未静态打包的外部技能至本地 vendor/
 python3 tools/sync_upstream_skills.py --list
-
-# 拉取斯坦福官方 MIT 校园漫游启动模板与技能包
-python3 tools/sync_upstream_skills.py --fetch campus-toolkit --target vendor/skills
-python3 tools/sync_upstream_skills.py --fetch campus-simulator --target vendor/skills
-
-# 拉取其它上游专业技能（如单图逆向 Unrender、平面图建模 Blueprint、3DGS 转 PBR）
-python3 tools/sync_upstream_skills.py --fetch unrender --target vendor/skills
-python3 tools/sync_upstream_skills.py --fetch blueprint --target vendor/skills
-python3 tools/sync_upstream_skills.py --fetch gs-to-pbr-decompose --target vendor/skills
+python3 tools/sync_upstream_skills.py --fetch blender-architectural-restoration --target vendor/skills
 ```
 
 ---
@@ -64,9 +62,11 @@ python3 tools/sync_upstream_skills.py --fetch gs-to-pbr-decompose --target vendo
 
 ```text
 3D-rebuild/
-├── skills/                          # 7 大通用 3D 重建 Agent Skills（含脚本、Schema 与可运行样板）
+├── skills/                          # 7 大通用 3D 重建主干 Agent Skills（Stage 1 -> Stage 7 统一管线）
+├── upstream-skills/                 # 已静态拉取入库的 12 套上游开源技能包（共 104 个 SKILL.md，均保留原 LICENSE）
+├── starter-kits/                    # 斯坦福官方 campus-toolkit 与影片无缝接管漫游启动工程
 ├── catalog/
-│   ├── skills-registry.json         # 内置 + 19 个上游开源 3D/Blender/Three.js/3DGS Skills 注册表
+│   ├── skills-registry.json         # 内置 + 上游开源 3D/Blender/Three.js/3DGS Skills 注册表
 │   └── projects-matrix.json         # 校园复刻、圆明园/古建复原、CAD 数字孪生与案例库结构化索引
 ├── docs/
 │   ├── workflow-architecture.md     # 端到端七阶段双轨（Blender 4K + WebGL 60fps）架构设计
@@ -74,11 +74,11 @@ python3 tools/sync_upstream_skills.py --fetch gs-to-pbr-decompose --target vendo
 │   ├── case-studies-heritage.md     # 《圆明三园·画中行》、YunyueLi 入画行游、卡兹克 4K、圆明园重生技术拆解
 │   ├── datasets-and-gis-sources.md  # 全球开放 GIS/DEM/LiDAR 数据源与庞贝 PBMP 1,164 栋建筑实测字段字典
 │   └── pompeii-79-blueprint.md      # 实战蓝图：《庞贝公元 79 年：从时间倒流影片直接走进开放世界古城》
-├── prompts/                         # 4 套高密度工程级 Prompt 模板（含持续模式与盲测子 Agent 审片原案）
+├── prompts/                         # 4 套工程级通用模板 + upstream-astra-prompts/（79 条原始 3D 提示词档案）
 ├── examples/roman-insula-sample/    # 含内院天井与门洞的古罗马街坊测试夹具（site_layout / plan / shotlist）
 ├── tools/
-│   ├── sync_upstream_skills.py      # 技能安装与上游开源包按需同步 CLI
-│   └── validate_repo.py             # 全仓 SKILL 规范、JSON、Python 语法与相对链接完整性自检工具
+│   ├── sync_upstream_skills.py      # 技能安装与外部上游包同步 CLI
+│   └── validate_repo.py             # 全仓 111 个 SKILL 规范、许可证、JSON、Python 语法与链接自检工具
 └── THIRD_PARTY_NOTICES.md           # 上游项目、Skills 与地理/考古数据许可证核查清单
 ```
 

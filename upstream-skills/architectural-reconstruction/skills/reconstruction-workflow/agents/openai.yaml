@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reconstruction Workflow"
+  short_description: "Orchestrate evidence-led reconstruction stages"
+  default_prompt: "Use $reconstruction-workflow to validate and orchestrate this architectural reconstruction workflow."

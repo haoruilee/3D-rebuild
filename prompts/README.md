@@ -10,6 +10,7 @@
 | [`02-heritage-4k-time-reversal.md`](02-heritage-4k-time-reversal.md) | 历史古建群/遗址（如庞贝、圆明园）史料考据、废墟时间回溯与 4K 电影级短片 | `evidence-architectural-reasoning` · `heritage-restoration-cinematics` |
 | [`03-cinematic-to-freeroam-webgl.md`](03-cinematic-to-freeroam-webgl.md) | 从复原开场短片无缝切换到 60 FPS 浏览器开放世界自由漫游与古今对照 | `cinematic-to-freeroam-webgl` · `parallel-landmark-refinement` |
 | [`04-photo-or-plan-to-procedural-3d.md`](04-photo-or-plan-to-procedural-3d.md) | 单张参考照片或 2D 户型平面图逆向生成纯代码可编辑 3D 模型 | `evidence-architectural-reasoning` · `parallel-landmark-refinement` |
+| [`upstream-astra-prompts/`](upstream-astra-prompts/README.md) | 已静态拉取入库的 **79 条 GPT-6.3 Astra 原始 3D 提示词**（含 [圆明园 1860](upstream-astra-prompts/old-summer-palace-1860-restoration.md)、[华中科技大学](upstream-astra-prompts/huazhong-university-campus.md)、[雪后故宫](upstream-astra-prompts/forbidden-city-after-snow.md)、[雪后长城](upstream-astra-prompts/great-wall-after-snow-drone.md)、[爱丁堡老城](upstream-astra-prompts/edinburgh-old-town-cinematic.md) 等，CC0 索引） | 全阶段参考案例 |
 
 ## 提示词设计的三个关键杠杆
 

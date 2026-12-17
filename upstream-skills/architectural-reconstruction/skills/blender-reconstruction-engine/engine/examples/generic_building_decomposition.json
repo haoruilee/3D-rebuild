@@ -1,0 +1,18 @@
+{
+  "project_id": "DECOMPOSITION-SMOKE-001",
+  "source_plan_id": "GENERIC-PLAN-001",
+  "components": [
+    {"component_id":"CENTRAL-COLUMN-L","generator":"column"}, {"component_id":"CENTRAL-COLUMN-R","generator":"column"}, {"component_id":"CENTRAL-BEAM","generator":"beam"},
+    {"component_id":"WING-LEFT","generator":"facade"}, {"component_id":"WING-RIGHT","generator":"facade"}, {"component_id":"ROOF","generator":"roof"},
+    {"component_id":"TERMINAL-LEFT","generator":"facade"}, {"component_id":"TERMINAL-RIGHT","generator":"facade"}
+  ],
+  "modules": [
+    {"module_id":"MOD-CENTRAL","module_type":"CENTRAL_STRUCTURE","name":"generic central structure","assembly_order":1,"component_ids":["CENTRAL-COLUMN-L","CENTRAL-COLUMN-R","CENTRAL-BEAM"],"attachment_interfaces":["roof-support"]},
+    {"module_id":"MOD-WING-L","module_type":"SIDE_WING","name":"generic left wing","assembly_order":2,"dependencies":["MOD-CENTRAL"],"component_ids":["WING-LEFT"]},
+    {"module_id":"MOD-WING-R","module_type":"SIDE_WING","name":"generic right wing","assembly_order":2,"dependencies":["MOD-CENTRAL"],"component_ids":["WING-RIGHT"]},
+    {"module_id":"MOD-ROOF","module_type":"ROOF_SYSTEM","name":"generic roof system","assembly_order":3,"dependencies":["MOD-CENTRAL","MOD-WING-L","MOD-WING-R"],"component_ids":["ROOF"],"attachment_interfaces":["roof-support"]},
+    {"module_id":"MOD-TERMINAL-L","module_type":"TERMINAL_MODULE","name":"generic left terminal","parent_id":"MOD-WING-L","assembly_order":3,"dependencies":["MOD-WING-L"],"component_ids":["TERMINAL-LEFT"]},
+    {"module_id":"MOD-TERMINAL-R","module_type":"TERMINAL_MODULE","name":"generic right terminal","parent_id":"MOD-WING-R","assembly_order":3,"dependencies":["MOD-WING-R"],"component_ids":["TERMINAL-RIGHT"]},
+    {"module_id":"MOD-PRINT-CENTRAL","module_type":"PRINTABLE_MODULE","name":"derived printable part","assembly_order":4,"dependencies":["MOD-CENTRAL","MOD-ROOF"],"source_module_ids":["MOD-CENTRAL","MOD-ROOF"],"attachment_interfaces":["print-split-a"]}
+  ]
+}

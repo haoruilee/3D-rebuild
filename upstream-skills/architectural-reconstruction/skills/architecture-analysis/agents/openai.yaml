@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Analysis"
+  short_description: "Classify buildings and decompose references"
+  default_prompt: "Use $architecture-analysis to classify this building, decompose its structure, and score reference confidence."
