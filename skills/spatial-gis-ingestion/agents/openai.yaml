@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spatial GIS & Footprint Ingestion"
+  short_description: "Ingest OSM, ArcGIS FeatureServer, CAD/GeoJSON, and DEM data into metric site_layout.json with courtyard holes and 2D SVG verification."
+  default_prompt: "Fetch building footprints and roads for this site, project them into local meters with courtyard holes preserved, and generate a 2D SVG verification map."

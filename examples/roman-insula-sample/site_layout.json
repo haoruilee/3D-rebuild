@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "site_name": "Synthetic Roman Forum & Peristyle Insula Sample",
+  "source_attribution": "CC0 Synthetic Archaeological Benchmark Fixture for 3D-rebuild",
+  "origin": { "lon": 14.4848, "lat": 40.7494, "elevation_m": 0.0 },
+  "coordinate_system": { "unit": "meters", "x_axis": "east", "y_axis": "north" },
+  "bounds_m": { "min_x": -55.0, "min_y": -45.0, "max_x": 65.0, "max_y": 55.0 },
+  "buildings": [
+    {
+      "id": "VII_8_1_temple",
+      "name": "Capitolium Temple (Hero)",
+      "tier": "hero",
+      "archetype": "roman_podium_temple",
+      "function": "Temple",
+      "ground_z": 0.4,
+      "height_m": 13.5,
+      "levels": 1,
+      "roof_type": "gable",
+      "outer_ring": [[-18.0, 12.0], [18.0, 12.0], [18.0, 46.0], [-18.0, 46.0]],
+      "holes": [],
+      "portals": [{ "label": "VII.8.1", "kind": "primary", "xy": [0.0, 12.0], "width_m": 4.2 }],
+      "reference_urls": []
+    },
+    {
+      "id": "VI_12_2_domus",
+      "name": "Domus of the Atrium & Peristyle (Hero)",
+      "tier": "hero",
+      "archetype": "roman_domus",
+      "function": "Atrium and Peristyle House",
+      "ground_z": 0.0,
+      "height_m": 6.8,
+      "levels": 2,
+      "roof_type": "atrium_pitched",
+      "outer_ring": [[26.0, -32.0], [58.0, -32.0], [58.0, 24.0], [26.0, 24.0]],
+      "holes": [
+        [[37.0, -22.0], [47.0, -22.0], [47.0, -12.0], [37.0, -12.0]],
+        [[32.0, -2.0], [52.0, -2.0], [52.0, 18.0], [32.0, 18.0]]
+      ],
+      "portals": [
+        { "label": "VI.12.2", "kind": "primary", "xy": [42.0, -32.0], "width_m": 2.4 },
+        { "label": "VI.12.5", "kind": "secondary", "xy": [26.0, 6.0], "width_m": 1.6 }
+      ],
+      "reference_urls": []
+    },
+    {
+      "id": "VII_4_tabernae",
+      "name": "West Street Tabernae & Thermopolium",
+      "tier": "standard",
+      "archetype": "taberna_row",
+      "function": "Commercial Shops and Thermopolium",
+      "ground_z": 0.0,
+      "height_m": 5.6,
+      "levels": 2,
+      "roof_type": "gable",
+      "outer_ring": [[-48.0, -32.0], [-26.0, -32.0], [-26.0, 4.0], [-48.0, 4.0]],
+      "holes": [],
+      "portals": [{ "label": "VII.4.10", "kind": "primary", "xy": [-26.0, -14.0], "width_m": 2.8 }]
+    }
+  ],
+  "roads": [
+    {
+      "id": "via_abund_west",
+      "name": "Decumanus Street",
+      "kind": "pedestrian",
+      "width_m": 6.5,
+      "centerline": [[-54.0, -36.0], [62.0, -36.0]]
+    },
+    {
+      "id": "forum_east_walk",
+      "name": "Cardo Colonnade Lane",
+      "kind": "pedestrian",
+      "width_m": 5.2,
+      "centerline": [[22.0, -36.0], [22.0, 50.0]]
+    }
+  ],
+  "water": [
+    {
+      "id": "impluvium_vi_12_2",
+      "name": "Atrium Impluvium Basin",
+      "elevation_m": -0.25,
+      "outer_ring": [[39.5, -19.5], [44.5, -19.5], [44.5, -14.5], [39.5, -14.5]]
+    }
+  ]
+}

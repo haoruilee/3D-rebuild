@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real2Sim Photogrammetry & 3DGS to PBR"
+  short_description: "Align photogrammetry, LiDAR, or 3D Gaussian Splatting captures to metric GIS coordinates and decompose them into relightable PBR meshes and collision proxies."
+  default_prompt: "Align this scan or 3DGS capture to our metric site layout, extract clean relightable PBR meshes with grounded bases, and generate lightweight collision proxies."

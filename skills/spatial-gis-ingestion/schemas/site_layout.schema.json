@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "3D-Rebuild Unified Metric Site Layout",
+  "type": "object",
+  "required": ["schema_version", "site_name", "origin", "coordinate_system", "buildings"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "site_name": { "type": "string" },
+    "source_attribution": { "type": "string" },
+    "origin": {
+      "type": "object",
+      "required": ["lon", "lat"],
+      "properties": {
+        "lon": { "type": "number" },
+        "lat": { "type": "number" },
+        "elevation_m": { "type": "number", "default": 0.0 }
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": ["unit", "x_axis", "y_axis"],
+      "properties": {
+        "unit": { "type": "string", "const": "meters" },
+        "x_axis": { "type": "string", "const": "east" },
+        "y_axis": { "type": "string", "const": "north" }
+      }
+    },
+    "bounds_m": {
+      "type": "object",
+      "required": ["min_x", "min_y", "max_x", "max_y"],
+      "properties": {
+        "min_x": { "type": "number" },
+        "min_y": { "type": "number" },
+        "max_x": { "type": "number" },
+        "max_y": { "type": "number" }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tier", "outer_ring", "height_m"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "tier": { "type": "string", "enum": ["hero", "standard", "ruin", "prop"] },
+          "archetype": { "type": "string" },
+          "function": { "type": "string" },
+          "ground_z": { "type": "number", "default": 0.0 },
+          "height_m": { "type": "number", "minimum": 0.2 },
+          "levels": { "type": "integer", "minimum": 1 },
+          "roof_type": { "type": "string", "enum": ["flat", "gable", "hip", "atrium_pitched", "domed", "ruin_open"] },
+          "outer_ring": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          },
+          "holes": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "number" }
+              }
+            }
+          },
+          "portals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "kind": { "type": "string", "enum": ["primary", "secondary", "archway"] },
+                "xy": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "number" }
+                },
+                "width_m": { "type": "number", "default": 1.8 }
+              }
+            }
+          },
+          "reference_urls": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "source_tags": { "type": "object" }
+        }
+      }
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "width_m", "centerline"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "kind": { "type": "string" },
+          "width_m": { "type": "number" },
+          "centerline": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "water": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "outer_ring"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "elevation_m": { "type": "number", "default": -0.3 },
+          "outer_ring": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "building_id": "VI_12_2_domus",
+  "building_name": "Domus of the Atrium & Peristyle",
+  "target_epoch": "Pompeii AD 79 (Pre-Eruption)",
+  "architectural_tradition": "Roman Late Republican / Early Imperial Domus",
+  "readiness": "READY_WITH_BOUNDED_ASSUMPTIONS",
+  "references": [
+    {
+      "ref_id": "REF-GIS-01",
+      "kind": "gis_footprint",
+      "source": "Archaeological CAD footprint with Atrium and Peristyle inner rings",
+      "viewpoint": "orthographic_plan",
+      "viewed": true,
+      "limitations": "Plan dimensions only; roof pitch not recorded in 2D polygon."
+    },
+    {
+      "ref_id": "REF-PHOTO-02",
+      "kind": "ground_photo",
+      "source": "Ground-level survey of surviving tufa fauces portal and impluvium basin",
+      "viewpoint": "south_north_eye_level",
+      "viewed": true,
+      "limitations": "Upper timber floor destroyed in AD 79."
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "FND-PODIUM_01",
+      "system": "foundation",
+      "priority": "P0",
+      "evidence_class": "CONFIRMED",
+      "evidence_basis": "REF-GIS-01 outer footprint 32m x 56m and REF-PHOTO-02 raised sidewalk curb (+0.38m).",
+      "repetition": "single",
+      "parameters": {
+        "curb_height_m": { "value": 0.38, "unit": "m", "editable": false }
+      }
+    },
+    {
+      "module_id": "WALL-FAUCES_ATRIUM",
+      "system": "wall",
+      "priority": "P0",
+      "evidence_class": "CONFIRMED",
+      "evidence_basis": "REF-GIS-01 primary doorway opening 2.4m and REF-PHOTO-02 plastered opus incertum walls.",
+      "repetition": "perimeter",
+      "parameters": {
+        "ground_floor_height_m": { "value": 4.4, "unit": "m", "editable": false },
+        "wall_thickness_m": { "value": 0.52, "unit": "m", "editable": false }
+      }
+    },
+    {
+      "module_id": "COL-PERISTYLE_DORIC",
+      "system": "column",
+      "priority": "P1",
+      "evidence_class": "INFERRED",
+      "evidence_basis": "Symmetrical 4x6 stylobate spacing around north courtyard in REF-GIS-01; height derived via 7.5D Tuscan-Doric modulus.",
+      "repetition": "ring_20_columns",
+      "parameters": {
+        "column_diameter_m": { "value": 0.44, "min": 0.4, "max": 0.48, "unit": "m", "editable": true },
+        "column_height_m": { "value": 3.3, "min": 3.0, "max": 3.6, "unit": "m", "editable": true }
+      }
+    },
+    {
+      "module_id": "ROOF-COMPLUVIUM_TILE",
+      "system": "roof",
+      "priority": "P1",
+      "evidence_class": "CONJECTURAL",
+      "evidence_basis": "Inward-sloping Tuscan compluvium roof aligned vertically above surviving impluvium basin; 20-deg pitch per contemporaneous Regio VI domus analogies.",
+      "repetition": "four_pitched_slopes",
+      "parameters": {
+        "roof_pitch_deg": { "value": 20.0, "min": 18.0, "max": 24.0, "unit": "deg", "editable": true },
+        "eave_overhang_m": { "value": 0.65, "min": 0.5, "max": 0.85, "unit": "m", "editable": true }
+      }
+    },
+    {
+      "module_id": "DEC-UPPER_BALCONY",
+      "system": "decorative",
+      "priority": "HOLD",
+      "evidence_class": "UNKNOWN",
+      "evidence_basis": "No surviving beam sockets on south facade in REF-PHOTO-02 to confirm overhanging street balcony.",
+      "repetition": "none",
+      "parameters": {}
+    }
+  ],
+  "prohibited_additions": [
+    "Modern corrugated protective roofs erected after 1950s excavations",
+    "Late Imperial brick cross-vaulting post-dating AD 79",
+    "Unplastered modern red machine-brick facades"
+  ]
+}

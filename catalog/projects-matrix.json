@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-17",
+  "categories": {
+    "campus_simulators_and_models": [
+      {
+        "name": "Stanford Simulator (Matthew Yu · 斯坦福大学)",
+        "repo": "https://stanfordsimulator.com/world/",
+        "demo": "https://stanfordsimulator.com/",
+        "writeup": "https://matthewyu.dev/work/stanford-simulator",
+        "post": "https://x.com/matthewyuart/status/2127181770022150152",
+        "stack": ["Three.js", "OpenStreetMap", "LiDAR", "9 Parallel Claude Code Agents"],
+        "license": "MIT (Toolkit & Skills)",
+        "highlights": "X 首发超 200 万浏览，首周 56.6 万访问；1,124 栋建筑轮廓；单共享立面着色器 + 8-9 个子 Agent 并行精修地标；带动 50+ 所高校跟进。"
+      },
+      {
+        "name": "DUT-Modeling (卑微小宏 · 大连理工大学凌水主校区)",
+        "repo": "https://github.com/ruihong1109-ctrl/DUT-Modeling",
+        "releases": "https://github.com/ruihong1109-ctrl/DUT-Modeling/releases",
+        "videos": [
+          "https://www.bilibili.com/video/BV15pCQzhEzy/",
+          "https://www.bilibili.com/video/BV1xoCUz6E51/"
+        ],
+        "stack": ["Blender 4.5.9 LTS", "GPT-6.3 Astra", "Codex Continuous Mode", "OSM", "AWS Terrarium DEM", "C++/Metal"],
+        "license": "MIT (Code) / CC BY 4.0 (Original Assets)",
+        "highlights": "24 小时从空场景构建 907 MB Blender 工程（2,252 万网格面、20,476 物件、35 镜头 5,400 帧成片），含 55 份校方楼高网页解析与 C++ 空间几何碰撞审计。"
+      },
+      {
+        "name": "NJU Gulou (南京大学鼓楼校区)",
+        "repo": "https://github.com/wang-jiahao/gulou",
+        "demo": "https://wang-jiahao.github.io/gulou/",
+        "docs": "https://github.com/wang-jiahao/gulou/blob/main/docs/building-process.md",
+        "stack": ["Three.js", "Rapier Physics", "Meshopt", "Procedural Facades"],
+        "license": "MIT (Original Code)",
+        "highlights": "支持步行、骑行、滑翔与昼夜晴雨切换；明确分离视觉模型与 Rapier 碰撞体，复杂占地保留内院孔洞与门廊开口裁切。"
+      },
+      {
+        "name": "HUST Campus (流形涌现 · 华中科技大学)",
+        "repo": "https://github.com/JackChen-me/awesome-gpt-6.3-astra-blender/blob/main/prompts/huazhong-university-campus.md",
+        "videos": ["https://www.bilibili.com/video/BV1jLCSztEXY/"],
+        "stack": ["Blender Cycles", "GPT-6.3 Astra"],
+        "license": "CC0-1.0 (Index)",
+        "highlights": "长时无人值守持续模式提示词范本，24 FPS / 60 秒 / 2K Cycles 电影级校园预告片。"
+      },
+      {
+        "name": "PKU-3D (北京大学燕园四季)",
+        "repo": "https://github.com/sldyns/PKU-3D",
+        "stack": ["Three.js", "WebGL", "Seasonal Shaders"],
+        "license": "See Repo",
+        "highlights": "未名湖、博雅塔与燕园建筑群实时漫游与四季时段切换。"
+      },
+      {
+        "name": "SJZU-Modeling (沈阳建筑大学四季漫游)",
+        "repo": "https://github.com/mutianwei521/SJZU-Modeling",
+        "demo": "https://mutianwei521.github.io/SJZU-Modeling/",
+        "videos": ["https://www.bilibili.com/video/BV1gUmXzTE5y/"],
+        "stack": ["Blender", "WebGL"],
+        "license": "See Repo",
+        "highlights": "建筑类高校全校区建模、稻田庭院与四季景观过渡。"
+      },
+      {
+        "name": "NJU Xianlin Campus 3D (南京大学仙林校区)",
+        "repo": "https://github.com/super-xinz/nju-xianlin-campus-3d",
+        "stack": ["Blender", "GPT-6.3 Astra"],
+        "license": "See Repo",
+        "highlights": "仙林新校区大规模现代建筑群漫游与建筑摄影机位设计。"
+      },
+      {
+        "name": "Stanford in Blender",
+        "repo": "https://github.com/minsik-ai/stanford-in-blender",
+        "stack": ["Blender", "Python"],
+        "license": "MIT",
+        "highlights": "四组可编辑斯坦福标志性校园建筑群纯脚本 Blender 生成方案。"
+      }
+    ],
+    "heritage_and_ancient_cities": [
+      {
+        "name": "《圆明三园·画中行》 (yuanyang749/yuanmingyuan)",
+        "repo": "https://github.com/yuanyang749/yuanmingyuan",
+        "demo": "https://yuanyang749.github.io/yuanmingyuan/",
+        "skill": "https://github.com/yuanyang749/yuanmingyuan/blob/main/skills/blender-architectural-restoration/SKILL.md",
+        "stack": ["Blender 5.2.1", "Cycles", "4K Pipeline", "FFmpeg"],
+        "license": "Unspecified",
+        "highlights": "7 分钟成片、71 章随片读图与历史资料索引、78 个镜头；同时开源完整建模脚本、render-4k.sh 与建筑复原专用 Skill V2.0。"
+      },
+      {
+        "name": "圆明三园数字复原计划 · 入画行游 (YunyueLi/Yuanmingyuan)",
+        "repo": "https://github.com/YunyueLi/Yuanmingyuan",
+        "demo": "https://yuanmingyuan.ungetsu.net/gallery.html?t=21.25#premiere",
+        "stack": ["Blender 5.2.1", "Cycles", "Custom WebGL2 Engine"],
+        "license": "GPL-3.0-or-later",
+        "highlights": "15 镜 90 秒 Cycles 正片通过 premiere15.json 逐帧机位表与 WebGL2 实时场景对齐，支持在影片任意节点暂停「入画行游」（步行/泛舟/飞行）并随时「回到影片」。"
+      },
+      {
+        "name": "圆明园 1860 原生 4K 复原 (数字生命卡兹克)",
+        "repo": "https://github.com/JackChen-me/awesome-gpt-6.3-astra-blender/blob/main/prompts/old-summer-palace-1860-restoration.md",
+        "archive": "https://carpentry-liu.github.io/awesome-astra-3d/cases/khazix-yuanmingyuan/",
+        "article": "https://mp.weixin.qq.com/s/SfWJWb4JotCmONPz5g2N3g",
+        "video": "https://x.com/Khazix0918/status/2132275712455540912",
+        "stack": ["Blender", "GPT-6.3 Astra", "Adversarial Subagent QA"],
+        "license": "CC0-1.0 (Prompt Archive)",
+        "highlights": "24 小时消耗 30 亿 Token、参考 300+ 份史料，输出 92.5 秒（2,220 帧）原生 4K 影片；首创遗址现状时间回溯开场与多子 Agent 盲测分辨「实拍 vs CG」迭代法。"
+      },
+      {
+        "name": "圆明园 · 重生 (DegeninBtc/yuanmingyuan-reborn)",
+        "repo": "https://github.com/DegeninBtc/yuanmingyuan-reborn",
+        "stack": ["Three.js", "HDR Lighting"],
+        "license": "MIT",
+        "highlights": "远瀛观与大水法同机位古今遗址切换、时间轴演化与交互式观察。"
+      },
+      {
+        "name": "万园之园程序化三维复原 (linxMeng23/yuanmingyuan-reconstruction)",
+        "repo": "https://github.com/linxMeng23/yuanmingyuan-reconstruction",
+        "stack": ["Python", "OpenGL / Shaders", "Procedural Audio"],
+        "license": "Unspecified",
+        "highlights": "19 个文件极简架构实现大水法、海晏堂 92.5 秒程序化几何、着色器渲染与程序化配乐生成。"
+      },
+      {
+        "name": "《桃花源记》三维实时画境 (JimLiu/taohuayuan)",
+        "repo": "https://github.com/JimLiu/taohuayuan",
+        "stack": ["Three.js", "Multi-Style Shaders"],
+        "license": "See Repo",
+        "highlights": "同一套古典山水村落空间在写实、水墨等四种实时渲染风格间无缝切换。"
+      }
+    ],
+    "urban_cad_and_real2sim": [
+      {
+        "name": "Los Angeles in Code",
+        "repo": "https://github.com/tomdmeredith/los-angeles-in-code",
+        "stack": ["Procedural City", "Code-Driven 3D"],
+        "license": "See Repo",
+        "highlights": "大规模城市街区程序化拼装生长动画与天际线调度。"
+      },
+      {
+        "name": "Agent JP CityGen",
+        "repo": "https://github.com/junya-tashiro/agent-jp-citygen",
+        "stack": ["JSON Road Network", "Blender", "Unreal Engine"],
+        "license": "MIT",
+        "highlights": "JSON 路网驱动日本街区地块切分并导出至 Blender 与 Unreal。"
+      },
+      {
+        "name": "Jetis DWG Digital Twin",
+        "repo": "https://github.com/bambssquad/jetis-digital-twin-astra",
+        "demo": "https://bambssquad.github.io/jetis-digital-twin-astra/",
+        "stack": ["DWG CAD", "Three.js", "SketchUp Export"],
+        "license": "See Repo",
+        "highlights": "工程 DWG 图纸解析直转可漫游三维数字孪生与原生 SketchUp 资产，适合借鉴至庞贝考古 CAD 图纸转换。"
+      },
+      {
+        "name": "Realsee Astra Blender (如视实景扫描转可编辑空间)",
+        "repo": "https://github.com/realsee-developer/realsee-astra-blender",
+        "stack": ["3D Scan", "Blender", "Python"],
+        "license": "See Repo",
+        "highlights": "将实景空间扫描导出数据重建为语义分层的可编辑 Blender 室内外结构。"
+      },
+      {
+        "name": "BlenderWorld Benchmark & Gallery",
+        "repo": "https://github.com/QwenLM/BlenderWorld",
+        "stack": ["Blender", "Multi-Agent Evaluation"],
+        "license": "MIT",
+        "highlights": "面向可编辑程序化三维场景重建的多步评测与工程样例集。"
+      }
+    ],
+    "curated_galleries_and_prompts": [
+      {
+        "name": "Awesome GPT-6.3 Astra & Claude Fable 5.2 3D",
+        "repo": "https://github.com/carpentry-liu/awesome-astra-3d",
+        "demo": "https://carpentry-liu.github.io/awesome-astra-3d/",
+        "stack": ["813+ Astra Cases", "63+ Fable Cases", "JSON API"],
+        "license": "MIT (Catalog Code)",
+        "highlights": "带可追溯来源核查、源码筛选、建筑漫游专题与公开 cases.json 接口的全量三维 AI 案例库。"
+      },
+      {
+        "name": "Awesome GPT-6.3 Astra Blender Prompts",
+        "repo": "https://github.com/JackChen-me/awesome-gpt-6.3-astra-blender",
+        "stack": ["80+ Prompts", "Blender", "Three.js"],
+        "license": "CC0-1.0",
+        "highlights": "收录圆明园 1860、故宫雪后、雪后长城、华中科技大学、爱丁堡老城等 80+ 条原始一字不改提示词。"
+      }
+    ]
+  }
+}

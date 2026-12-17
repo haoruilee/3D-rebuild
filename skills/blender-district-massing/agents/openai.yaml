@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender District Massing & QA"
+  short_description: "Build modular district-scale Blender scenes from site_layout.json with courtyard holes, 6 canonical collections, AgX sky presets, and automated QA."
+  default_prompt: "Generate a modular Blender district massing scene from site_layout.json with courtyard cutouts, run the automated geometry QA audit, and render an orthographic verification view."

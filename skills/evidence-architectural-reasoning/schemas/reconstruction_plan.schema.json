@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-Graded Architectural Reconstruction Plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "building_id",
+    "building_name",
+    "target_epoch",
+    "readiness",
+    "references",
+    "modules",
+    "prohibited_additions"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "building_id": { "type": "string" },
+    "building_name": { "type": "string" },
+    "target_epoch": { "type": "string" },
+    "architectural_tradition": { "type": "string" },
+    "readiness": {
+      "type": "string",
+      "enum": ["READY", "READY_WITH_BOUNDED_ASSUMPTIONS", "NOT_READY"]
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref_id", "kind", "source", "viewed"],
+        "properties": {
+          "ref_id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["gis_footprint", "archaeological_plan", "historical_artwork", "ground_photo", "aerial_photo", "academic_text"] },
+          "source": { "type": "string" },
+          "viewpoint": { "type": "string" },
+          "viewed": { "type": "boolean" },
+          "limitations": { "type": "string" }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["module_id", "system", "priority", "evidence_class", "evidence_basis", "parameters"],
+        "properties": {
+          "module_id": { "type": "string", "pattern": "^(FND|COL|BEAM|WALL|ROOF|DEC)-[A-Z0-9_]+$" },
+          "system": { "type": "string", "enum": ["foundation", "column", "beam", "wall", "roof", "decorative"] },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3", "HOLD"] },
+          "evidence_class": { "type": "string", "enum": ["CONFIRMED", "INFERRED", "CONJECTURAL", "UNKNOWN"] },
+          "evidence_basis": { "type": "string", "minLength": 5 },
+          "repetition": { "type": "string" },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["value", "unit", "editable"],
+              "properties": {
+                "value": { "type": "number" },
+                "min": { "type": "number" },
+                "max": { "type": "number" },
+                "unit": { "type": "string" },
+                "editable": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "prohibited_additions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

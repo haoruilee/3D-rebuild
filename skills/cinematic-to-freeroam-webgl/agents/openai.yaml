@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinematic-to-Freeroam WebGL World"
+  short_description: "Transition seamlessly from a historical restoration film into a 60fps playable Three.js open world with ruin-vs-restored toggling and courtyard collision."
+  default_prompt: "Build a Three.js interactive world with seamless camera handoff from the cinematic intro into third/first-person free roam, courtyard doorway collisions, and live ruin-to-restored state switching."

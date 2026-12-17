@@ -1,0 +1,48 @@
+{
+  "title": "Pompeii AD 79 — Time Reversal to Open-World Handoff",
+  "fps": 24,
+  "resolution": [3840, 2160],
+  "shots": [
+    {
+      "shot_id": "S01_RUINS_AERIAL",
+      "frame_start": 1,
+      "frame_end": 180,
+      "state": "State_Ruins",
+      "notes": "High oblique drift over surviving basalt street ruts and roofless atrium walls in late afternoon dust."
+    },
+    {
+      "shot_id": "S02_TIME_WAVE_FORUM",
+      "frame_start": 181,
+      "frame_end": 420,
+      "state": "Transition_3D_Spherical_Wipe",
+      "notes": "3D restoration wave sweeps north from the Decumanus: Corinthian columns, Pompeian red stucco, and terracotta tegulae reassemble."
+    },
+    {
+      "shot_id": "S03_ATRIUM_RAINLIGHT",
+      "frame_start": 421,
+      "frame_end": 620,
+      "state": "State_Restored",
+      "notes": "Low dolly inside the restored Compluvium sunbeam reflecting off the marble Impluvium water surface."
+    },
+    {
+      "shot_id": "S04_THERMOPOLIUM_LIFE",
+      "frame_start": 621,
+      "frame_end": 820,
+      "state": "State_Restored",
+      "notes": "Street-level tracking past marble dolia counter, hanging bronze lamps, and linen awnings."
+    },
+    {
+      "shot_id": "S05_PLAYER_HANDOFF",
+      "frame_start": 821,
+      "frame_end": 960,
+      "state": "State_Restored",
+      "is_freeroam_handoff": true,
+      "handoff_pose": {
+        "position_m": [42.0, 1.72, -37.5],
+        "look_target_m": [42.0, 1.85, -17.0],
+        "fov_deg": 55.0
+      },
+      "notes": "Camera settles smoothly at human eye height facing the open doorway VI.12.2, handing direct control to the Three.js WebGL player."
+    }
+  ]
+}

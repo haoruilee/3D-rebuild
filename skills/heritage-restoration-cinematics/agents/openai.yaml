@@ -1,0 +1,4 @@
+interface:
+  display_name: "Heritage Restoration & 4K Cinematics"
+  short_description: "Restore historical architecture in Blender Cycles with classical/eastern moduli, weathered PBR materials, ruin-to-restoration transitions, and blind photorealism QA."
+  default_prompt: "Plan and execute a historically accurate Blender Cycles restoration with proper architectural proportions, realistic PBR weathering, and a validated shotlist."

@@ -1,0 +1,25 @@
+# Python & Node caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+node_modules/
+
+# Local downloaded upstream vendor packages & large 3D binaries
+vendor/
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.ply
+*.splat
+*.exr
+*.hdr
+*.mp4
+*.mov
+
+# Scratch / temporary build outputs
+build/
+tmp/
+.DS_Store

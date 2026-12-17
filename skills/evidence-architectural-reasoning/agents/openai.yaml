@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence-Based Architectural Reasoning"
+  short_description: "Decompose historical or real-world buildings into CONFIRMED, INFERRED, CONJECTURAL, and UNKNOWN structural modules before 3D modeling."
+  default_prompt: "Analyze the architectural references for this building, classify every structural and dimensional claim by evidence level, check for period anachronisms, and produce a validated reconstruction_plan.json."

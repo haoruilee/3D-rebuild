@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D-Rebuild Starter · 时间倒流影片无缝接管开放世界漫游</title>
+  <style>
+    :root {
+      --ink: #f8fafc;
+      --panel: rgba(10, 14, 23, 0.78);
+      --accent: #eab308;
+      --border: rgba(248, 250, 252, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #090d16; color: var(--ink); font-family: system-ui, -apple-system, sans-serif; }
+    #viewport { display: block; width: 100%; height: 100%; }
+    .hud-top {
+      position: fixed; top: 18px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      pointer-events: none; z-index: 10;
+    }
+    .card {
+      pointer-events: auto; background: var(--panel); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px;
+    }
+    .title { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; margin: 0 0 4px; }
+    .sub { font-size: 12px; opacity: 0.72; margin: 0; }
+    .hud-bottom {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center;
+      z-index: 10; width: min(880px, 94vw);
+    }
+    button {
+      appearance: none; border: 1px solid rgba(234, 179, 8, 0.55);
+      background: rgba(234, 179, 8, 0.16); color: var(--ink);
+      font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 8px;
+      cursor: pointer; transition: background 0.15s ease, transform 0.1s ease;
+    }
+    button:hover { background: rgba(234, 179, 8, 0.30); }
+    button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .slider-group { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    input[type="range"] { width: 150px; accent-color: var(--accent); cursor: pointer; }
+    #placeBanner {
+      position: fixed; top: 88px; left: 50%; transform: translateX(-50%);
+      padding: 6px 18px; border-radius: 999px; background: rgba(10, 14, 23, 0.72);
+      border: 1px solid var(--border); font-size: 13px; letter-spacing: 0.08em;
+      opacity: 0; transition: opacity 0.35s ease; pointer-events: none; z-index: 9;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+
+  <div class="hud-top">
+    <div class="card">
+      <p class="title" id="modeBadge">放映模式 · 时间倒流序幕</p>
+      <p class="sub" id="hintText">镜头随时可接管：点击下方「接过缰绳 · 入画行游」，走进前厅与柱廊内院</p>
+    </div>
+    <div class="card">
+      <p class="sub" id="perfReadout">初始化渲染管线…</p>
+    </div>
+  </div>
+
+  <div id="placeBanner">FORUM &amp; DOMUS ATRIUM · 公元 79 年</div>
+
+  <div class="hud-bottom card">
+    <button class="primary" id="btnToggleMode">接过缰绳 · 入画行游 (Enter World)</button>
+    <div class="slider-group">
+      <span>遗址现状</span>
+      <input type="range" id="epochSlider" min="0" max="100" value="0" />
+      <span>公元79年复原</span>
+    </div>
+    <div class="slider-group">
+      <span>时辰日影</span>
+      <input type="range" id="hourSlider" min="6" max="19" step="0.25" value="16.25" />
+    </div>
+  </div>
+
+  <script type="module" src="./handoff-controller.js"></script>
+</body>
+</html>

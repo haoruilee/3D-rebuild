@@ -1,0 +1,4 @@
+interface:
+  display_name: "Parallel Landmark Refinement"
+  short_description: "Dispatch parallel subagents to model landmark buildings or reverse-engineer reference photos into procedural Blender/Three.js code with matched-camera QA."
+  default_prompt: "Generate conflict-free parallel subagent briefs for all hero landmarks in site_layout.json and review each landmark with matched-camera A/B snapshots."
